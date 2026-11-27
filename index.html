@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovative Predictive and Self-Healing Corrosion Management System | Seminar 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0a4fd6;--blue-d:#06307f;--ink:#0b1d3a;--muted:#5b6b85;--line:rgba(255,255,255,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Tajawal",sans-serif;color:var(--ink);background:#f3f7ff;line-height:1.7;overflow-x:hidden}
+html[lang=en] body{font-family:"Inter",sans-serif}
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#7fb0ff;top:-120px;right:-100px}
+.b2{width:360px;height:360px;background:#2b7bff;bottom:10%;left:-120px;animation-delay:-5s}
+@keyframes float{50%{transform:translate(30px,-30px) scale(1.06)}}
+nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 6%;background:rgba(6,48,127,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);color:#fff;transition:background .3s}
+nav.scrolled{background:rgba(6,48,127,.88)}
+.logo{font-weight:800;font-size:1.05rem}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}
+.links a{color:#fff;text-decoration:none;opacity:.85;transition:opacity .2s}
+.links a:hover{opacity:1}
+.langs{display:flex;gap:6px}
+.toggle{border:1px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-weight:700;transition:.25s}
+.toggle:hover,.toggle.on{background:#fff;color:var(--blue-d)}
+section{padding:110px 6% 70px;max-width:1200px;margin:auto}
+.kicker{font-family:Inter,sans-serif;font-size:.78rem;letter-spacing:.15em;color:var(--blue);font-weight:800;text-transform:uppercase}
+h1,h2{font-weight:800;line-height:1.25}
+h2{font-size:2.1rem;margin:6px 0 18px}
+h3{font-size:1.2rem;color:var(--blue);margin-bottom:8px}
+p{color:var(--muted);margin-bottom:10px}
+.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:0 12px 40px rgba(10,79,214,.10);padding:26px;transition:transform .35s,box-shadow .35s}
+.glass:hover{transform:translateY(-5px);box-shadow:0 18px 50px rgba(10,79,214,.18)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:18px}
+ul{padding-inline-start:20px;color:var(--muted)}
+li{margin-bottom:6px}
+.pill{display:inline-block;background:rgba(10,79,214,.1);color:var(--blue);border-radius:999px;padding:4px 14px;font-size:.9rem;margin:4px 4px 4px 0;font-weight:700}
+@keyframes fade{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.stat{text-align:center}
+.stat b{display:block;font-size:2rem;color:var(--blue)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.flow span.step{background:var(--blue);color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;font-family:Inter,sans-serif}
+.flow em{color:var(--blue);font-style:normal;font-weight:800}
+.note{background:rgba(255,220,120,.35);border:1px solid rgba(255,200,60,.5);border-radius:16px;padding:14px 18px;color:var(--ink);font-size:.95rem;margin-top:18px}
+.tag-ill{font-size:.85rem;color:#8a5a00;font-weight:700}
+.vid-cols{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:18px}
+.vid-cols video{width:100%;border-radius:16px;background:#000;display:block}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+footer{padding:40px 6%;text-align:center;color:#fff;background:linear-gradient(135deg,#06307f,#0a4fd6);font-size:.95rem}
+footer p{color:rgba(255,255,255,.85)}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== COVER (vector, responsive portrait + landscape) ===== */
+#hero{padding:0;max-width:none;display:block}
+.cover{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:96px 5% 26px;overflow:hidden;color:#fff;background:radial-gradient(120% 60% at 75% 10%,#5fa6ff55,transparent 60%),linear-gradient(180deg,#0a3fa8 0%,#0b5fe0 52%,#0a4fd6 70%,#06307f 100%)}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 20% at 15% 30%,rgba(255,255,255,.14),transparent 70%),radial-gradient(35% 18% at 85% 22%,rgba(255,255,255,.12),transparent 70%);pointer-events:none}
+.cv-top{position:relative;z-index:2;display:flex;align-items:center;gap:14px;font-family:Inter,sans-serif;font-size:clamp(.8rem,1.2vw,1rem);font-weight:600}
+.cv-top .ln{flex:1;height:1px;background:rgba(255,255,255,.7)}
+.cv-top .ar-arrow{width:0;height:0;border-left:9px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.cv-title{position:relative;z-index:2;font-family:Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;line-height:.98;letter-spacing:.01em;font-size:clamp(1.6rem,4.6vw,4.6rem);text-shadow:0 6px 30px rgba(0,20,80,.35)}
+.cv-title .top{display:block;font-size:.62em;letter-spacing:.02em}
+.cv-title .xl{display:block;font-size:1.9em;background:linear-gradient(180deg,#ffffff 0%,#cfe6ff 45%,#8cc2ff 70%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,30,110,.35))}
+.cv-scene{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;margin:2vh -5% 0}
+.cv-scene svg{width:min(100%,1100px);height:auto;max-height:46vh;display:block;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.cv-wave{animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translateX(-60px)}}
+.cv-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-family:Inter,sans-serif;font-size:clamp(.72rem,1.1vw,.95rem);color:rgba(255,255,255,.9)}
+.cv-bottom b{display:block;font-size:1.08em;font-weight:800;color:#fff}
+.cv-bottom .r{text-align:right}
+/* PORTRAIT (phones held upright) */
+@media (orientation:portrait){
+  .cover{padding:88px 6% 22px}
+  .cv-title{font-size:clamp(1.9rem,10.5vw,3.6rem)}
+  .cv-scene{margin:3vh -18% 0}
+  .cv-scene svg{width:135%;max-height:none}
+  .cv-bottom{flex-direction:column;align-items:flex-start;gap:12px}
+  .cv-bottom .r{text-align:left}
+}
+@media (max-width:820px){.cv-top .ln{display:none}}
+
+/* ===== COVER v2 overrides ===== */
+.cover{background:radial-gradient(90% 55% at 70% 0%,#bfe0ff 0%,transparent 70%),linear-gradient(180deg,#2a7cf5 0%,#1459de 45%,#0a3fb0 72%,#042a6e 100%)}
+.cv-top{font-size:clamp(.85rem,1.3vw,1.05rem)}
+.cv-title{font-size:clamp(2.2rem,5.4vw,5.6rem);line-height:.92;margin-top:1vh}
+.cv-title .top{font-size:.46em;letter-spacing:.04em;color:#ffffff}
+.cv-title .xl{font-size:1.75em;letter-spacing:.02em}
+.cv-title span:not(.top):not(.xl){display:block}
+.cv-scene{margin:0 -4%;align-items:flex-end}
+.cv-scene svg{width:100%;max-height:52vh;filter:drop-shadow(0 20px 30px rgba(0,20,70,.35))}
+.cv-bottom b{font-size:clamp(.95rem,1.4vw,1.2rem)}
+@media (orientation:portrait){
+  .cover{padding:92px 6% 22px}
+  .cv-title{font-size:clamp(1.35rem,7.4vw,2.6rem)}
+  .cv-title .top{font-size:.5em}
+  .cv-scene{margin:2vh -10% 0}
+  .cv-scene svg{width:120%;max-height:none}
+}
+@media (max-width:820px){.logo{font-size:.8rem;max-width:58%;line-height:1.3}}
+/* hero fix: keep title/credits clear of the fixed nav and screen edges */
+#hero.cover{padding-top:110px;padding-bottom:30px}
+#hero .cv-bottom{padding-bottom:6px;padding-inline:2%}
+#hero .cv-bottom b{overflow-wrap:anywhere}
+#hero .cv-scene svg{max-height:44vh}
+@media (orientation:portrait){#hero.cover{padding-top:120px}}
+
+/* ===== Fix: equal title size + centered presenter block ===== */
+.cv-title .top,.cv-title .xl,.cv-title span{display:block;font-size:1em!important;letter-spacing:.02em}
+.cv-bottom{justify-content:center;align-items:flex-end;text-align:center}
+.cv-bottom>div,.cv-bottom .r{text-align:center!important}
+.cv-bottom b{display:block}
+@media (orientation:portrait){
+  .cv-bottom{flex-direction:column;align-items:center;gap:12px}
+  .cv-bottom>div,.cv-bottom .r{text-align:center!important}
+}
+
+.btn-dl{display:inline-block;margin-top:6px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:12px 26px;border-radius:999px;box-shadow:0 10px 26px rgba(10,79,214,.3);transition:transform .25s,box-shadow .25s}
+.btn-dl:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(10,79,214,.4)}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<nav id="nav">
+  <div class="logo">Innovative Predictive and Self-Healing Corrosion Management System</div>
+  <div class="links">
+    <a href="#overview"><span class="ar">الخلاصة</span><span class="en">Overview</span></a>
+    <a href="#video"><span class="ar">الشرح</span><span class="en">Explainer</span></a>
+    <a href="#corrosion"><span class="ar">التآكل</span><span class="en">Corrosion</span></a>
+    <a href="#protect">Protect</a><a href="#inspect">Inspect</a><a href="#predict">Predict</a><a href="#repair">Repair</a>
+    <a href="#conclusion"><span class="ar">الخاتمة</span><span class="en">Conclusion</span></a>
+  </div>
+  <div class="langs">
+    <button class="toggle on" data-lang="ar">العربية</button>
+    <button class="toggle" data-lang="en">English</button>
+  </div>
+</nav>
+
+<header id="hero" class="cover">
+  <div class="cv-top"><span class="ar">سيمينار</span><span class="en">Seminar</span><span class="ln"></span><span class="ar-arrow"></span></div>
+  <h1 class="cv-title">
+    <span class="top">Innovative Predictive and</span>
+    <span class="xl">Self-Healing</span>
+    <span>Corrosion Management System</span>
+  </h1>
+  <div class="cv-scene"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d9bff"/><stop offset=".45" stop-color="#1656d6"/><stop offset="1" stop-color="#04246a"/></linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5bd0"/><stop offset="1" stop-color="#062c74"/></linearGradient>
+    <linearGradient id="sup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ff"/></linearGradient>
+    <linearGradient id="box1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9cc6ff"/></linearGradient>
+  </defs>
+  <!-- sea -->
+  <rect x="0" y="300" width="1200" height="120" fill="url(#sea)"/>
+  <g class="cv-wave" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round">
+    <path d="M0 330 q35 -12 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0"/>
+    <path d="M0 370 q35 -12 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0"/>
+    <path d="M0 400 q35 -12 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0"/>
+  </g>
+  <!-- wake -->
+  <path d="M90 300 q-40 -8 -70 6 q40 2 70 -6 Z" fill="#fff" opacity=".55"/>
+  <!-- hull -->
+  <path d="M120 226 H1010 L1100 276 Q1080 300 1040 302 H170 Q140 300 120 282 Z" fill="url(#hull)"/>
+  <path d="M120 226 H1010 L1100 276 H120 Z" fill="#0d3f9e" opacity=".5"/>
+  <rect x="150" y="214" width="860" height="14" fill="#f4f9ff"/>
+  <!-- containers on deck -->
+  <g>
+    <rect x="420" y="170" width="70" height="44" rx="2" fill="url(#box1)"/><rect x="494" y="170" width="70" height="44" rx="2" fill="url(#box1)"/><rect x="568" y="170" width="70" height="44" rx="2" fill="url(#box1)"/><rect x="642" y="170" width="70" height="44" rx="2" fill="url(#box1)"/><rect x="716" y="170" width="70" height="44" rx="2" fill="url(#box1)"/><rect x="790" y="170" width="70" height="44" rx="2" fill="url(#box1)"/><rect x="864" y="170" width="70" height="44" rx="2" fill="url(#box1)"/>
+    <rect x="455" y="128" width="70" height="42" rx="2" fill="#2f7cf0"/><rect x="529" y="128" width="70" height="42" rx="2" fill="#2f7cf0"/><rect x="603" y="128" width="70" height="42" rx="2" fill="#e8f1ff"/><rect x="677" y="128" width="70" height="42" rx="2" fill="#2f7cf0"/><rect x="751" y="128" width="70" height="42" rx="2" fill="#e8f1ff"/>
+  </g>
+  <!-- accommodation + bridge (aft) -->
+  <rect x="165" y="118" width="200" height="96" rx="4" fill="url(#sup)"/>
+  <g fill="#0a3f9e" opacity=".75">
+    <rect x="182" y="132" width="20" height="14" rx="2"/><rect x="212" y="132" width="20" height="14" rx="2"/><rect x="242" y="132" width="20" height="14" rx="2"/><rect x="272" y="132" width="20" height="14" rx="2"/><rect x="302" y="132" width="20" height="14" rx="2"/><rect x="332" y="132" width="20" height="14" rx="2"/>
+    <rect x="182" y="162" width="20" height="14" rx="2"/><rect x="212" y="162" width="20" height="14" rx="2"/><rect x="242" y="162" width="20" height="14" rx="2"/><rect x="272" y="162" width="20" height="14" rx="2"/><rect x="302" y="162" width="20" height="14" rx="2"/><rect x="332" y="162" width="20" height="14" rx="2"/>
+  </g>
+  <rect x="205" y="72" width="120" height="48" rx="4" fill="url(#sup)"/>
+  <rect x="222" y="82" width="86" height="14" rx="2" fill="#0a3f9e" opacity=".8"/>
+  <rect x="236" y="38" width="58" height="34" rx="4" fill="#ffffff"/>
+  <rect x="246" y="46" width="38" height="10" rx="2" fill="#0a3f9e" opacity=".8"/>
+  <!-- funnel -->
+  <path d="M700 118 L714 60 H772 L786 118 Z" fill="#1d5bd0"/>
+  <rect x="706" y="82" width="74" height="10" fill="#ffffff"/>
+  <!-- mast -->
+  <line x1="268" y1="38" x2="268" y2="4" stroke="#ffffff" stroke-width="4"/>
+  <line x1="252" y1="14" x2="284" y2="14" stroke="#ffffff" stroke-width="3"/>
+  <!-- bow foam -->
+  <path d="M1000 300 q70 -30 150 -26 q-60 26 -80 36 q-30 4 -70 -10 Z" fill="#ffffff" opacity=".85"/>
+  <path d="M130 300 q-20 -10 -50 -8 q30 6 40 14 Z" fill="#ffffff" opacity=".6"/>
+</svg></div>
+  <div class="cv-bottom">
+    <div><span class="ar">مقدَّم من</span><span class="en">Presented by</span><b>Mahmoud Hezza | Ahmed El-Shenawy</b></div>
+    <div class="r"><span class="ar">إشراف</span><span class="en">Supervised by</span><b>Dr. Heba El-Kilani | Dr. Mohamed Mansour</b></div>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="glass rv" style="margin-bottom:26px">
+    <p><span class="ar">ملحوظة: كل اللي مكتوب في الموقع ده مجرد معلومات سريعة عن السيمينار، ومش بيغطي كل التفاصيل. وكمان من غير صور للاختصار.</span><span class="en">Note: everything on this website is just a quick overview of the seminar and does not cover every detail. Images are also omitted for brevity.</span></p>
+    <a class="btn-dl" href="Seminar_Presentation_semifinal_9020a5.pptx" download><span class="ar">تحميل العرض التقديمي (PowerPoint)</span><span class="en">Download the presentation (PowerPoint)</span></a>
+  </div>
+  <div class="rv"><div class="kicker">01 · <span class="ar">نظرة عامة</span><span class="en">Project Overview</span></div>
+  <h2><span class="ar">نظرة عامة على المشروع</span><span class="en">Project Overview</span></h2>
+  <p><span class="ar">يقدّم المشروع تقنيات حديثة لحماية الهياكل من التآكل وفحصها، مع جمع البيانات ومراقبتها وتحليلها والتنبؤ بالحالة. ويستعرض أيضًا حلول إصلاح مبتكرة وطلاءات ذاتية الإصلاح لتقليل زمن الصيانة وتكلفتها ورفع الكفاءة.</span><span class="en">Our project introduces modern technologies for corrosion protection and inspection, alongside data collection, monitoring, analysis and prediction. It also explores innovative repair and self-healing approaches to reduce maintenance time and cost and improve efficiency.</span></p></div>
+  <div class="grid">
+    <div class="glass rv"><h3>1 · Protect</h3><p><span class="ar">طلاءات ذاتية الإصلاح تقلل خطر التآكل</span><span class="en">Self-healing coatings reduce corrosion risk</span></p></div>
+    <div class="glass rv"><h3>2 · Inspect</h3><p><span class="ar">فحص الهياكل بالدرون عن بُعد</span><span class="en">Remote drone inspection of ship structures</span></p></div>
+    <div class="glass rv"><h3>3 · Predict</h3><p><span class="ar">استخدام بيانات الفحص لتقدير التدهور</span><span class="en">Inspection data used to assess deterioration</span></p></div>
+    <div class="glass rv"><h3>4 · Repair</h3><p><span class="ar">إصلاح هيكلي بنظام Sandwich Plate System (SPS)</span><span class="en">Structural repair with the Sandwich Plate System (SPS)</span></p></div>
+  </div>
+  <div class="glass rv" style="margin-top:18px"><p><span class="ar">سير عمل متكامل مقترح: <b>Repair → Predict → Inspect → Protect</b></span><span class="en">Proposed integrated workflow: <b>Repair → Predict → Inspect → Protect</b></span></p></div>
+  <div class="stats rv">
+    <div class="glass stat"><b>4</b><span class="ar">مراحل متكاملة</span><span class="en">integrated stages</span></div>
+    <div class="glass stat"><b>60–70%</b><span class="ar">تقدير BV لتقليل مخاطر دخول الأماكن المغلقة</span><span class="en">BV estimate of reduced confined-space entry risk</span></div>
+    <div class="glass stat"><b>1999</b><span class="ar">بداية استخدام SPS بحريًا</span><span class="en">SPS first used at sea</span></div>
+    <div class="glass stat"><b>2026</b><span class="ar">مركز Athens RIT للفحص بالدرون</span><span class="en">Athens RIT drone inspection centre</span></div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="rv"><div class="kicker"><span class="ar">شرح الفكرة</span><span class="en">Explainer video</span></div>
+  <h2><span class="ar">شرح فكرة السيمينار</span><span class="en">Seminar Explainer</span></h2>
+  <p><span class="ar">نفس الفيديو بنسختين: الأولى بترجمة عربية، والثانية بترجمة إنجليزية.</span><span class="en">The same video in two versions: one with Arabic subtitles and one with English subtitles.</span></p></div>
+  <div class="vid-cols">
+    <div class="glass rv"><h3><span class="ar">النسخة العربية</span><span class="en">Arabic version</span></h3>
+      <video controls preload="metadata" playsinline>
+        <source src="videos/explanation-ar.mp4" type="video/mp4">
+      </video></div>
+    <div class="glass rv"><h3><span class="ar">النسخة الإنجليزية</span><span class="en">English version</span></h3>
+      <video controls preload="metadata" playsinline>
+        <source src="videos/explanation-en.mp4" type="video/mp4">
+      </video></div>
+  </div>
+</section>
+
+<section id="corrosion">
+  <div class="rv"><div class="kicker">02 · <span class="ar">التآكل</span><span class="en">Corrosion</span></div>
+  <h2><span class="ar">التآكل وتأثيره</span><span class="en">Corrosion and Its Effects</span></h2>
+  <p><span class="ar">التآكل هو تدهور المعدن نتيجة تفاعله مع البيئة المحيطة.</span><span class="en">Corrosion is the deterioration of metal due to its interaction with the surrounding environment.</span></p></div>
+  <div class="grid">
+    <div class="glass rv"><h3><span class="ar">تأثيرات إنشائية</span><span class="en">Structural effects</span></h3><ul>
+      <li><span class="ar">فقدان في سُمك المعدن</span><span class="en">Loss of material thickness</span></li>
+      <li><span class="ar">انخفاض معامل المقطع الكلي (section modulus)</span><span class="en">Reduced overall section modulus</span></li>
+      <li><span class="ar">زيادة الإجهادات في المناطق المتآكلة</span><span class="en">Higher stresses in corroded regions</span></li></ul></div>
+    <div class="glass rv"><h3><span class="ar">تأثيرات هيدروديناميكية</span><span class="en">Hydrodynamic effects</span></h3><ul>
+      <li><span class="ar">زيادة خشونة السطح الخارجي</span><span class="en">Higher external surface roughness</span></li>
+      <li><span class="ar">زيادة مقاومة السفينة</span><span class="en">Increased ship resistance</span></li>
+      <li><span class="ar">زيادة القدرة الدافعة المطلوبة</span><span class="en">Increased required propulsion power</span></li></ul></div>
+  </div>
+  <div class="grid">
+    <div class="glass rv"><h3><span class="ar">أشهر أنواع التآكل</span><span class="en">Most common types</span></h3><ul>
+      <li>1 · <span class="ar">التآكل المنتظم (العام)</span><span class="en">General (uniform) corrosion</span></li>
+      <li>2 · <span class="ar">التآكل النقري</span><span class="en">Pitting</span></li>
+      <li>3 · <span class="ar">تقشّر الطلاء والبثور</span><span class="en">Coating breakdown – blistering</span></li>
+      <li>4 · <span class="ar">تآكل بالتعرية</span><span class="en">Erosion-corrosion</span></li></ul></div>
+    <div class="glass rv"><h3><span class="ar">أماكن التآكل</span><span class="en">Common locations</span></h3><ul>
+      <li>Ballast tanks <span class="ar">(خزانات الاتزان)</span></li>
+      <li>Cargo tanks / holds <span class="ar">(خزانات/عنابر الشحن)</span></li>
+      <li>Underwater hull plating <span class="ar">(ألواح الهيكل تحت الماء)</span></li>
+      <li>Splash zone / boot-top <span class="ar">(منطقة الرذاذ وخط الماء)</span></li></ul></div>
+    <div class="glass rv"><h3><span class="ar">العوامل المؤثرة</span><span class="en">Influencing factors</span></h3>
+      <span class="pill"><span class="ar">الماء</span><span class="en">Water</span></span>
+      <span class="pill"><span class="ar">الأكسجين</span><span class="en">Oxygen</span></span>
+      <span class="pill"><span class="ar">تأخر الإصلاح (إهمال المعدن)</span><span class="en">Delayed repair (neglecting the metal)</span></span></div>
+  </div>
+</section>
+
+<section id="protect">
+  <div class="rv"><div class="kicker">03 · PROTECT</div><h2><span class="ar">طلاءات ذاتية الإصلاح</span><span class="en">Self-Healing Coatings</span></h2></div>
+  <div class="grid">
+    <div class="glass rv"><h3><span class="ar">الطلاء التقليدي</span><span class="en">Conventional coating</span></h3><ul>
+      <li><span class="ar">يهدف لمنع الضرر</span><span class="en">Aims to prevent damage</span></li>
+      <li><span class="ar">حاجز ضد الماء والأكسجين والأملاح</span><span class="en">Barrier against water, oxygen and salts</span></li>
+      <li><span class="ar">يُصلَح الضرر يدويًا بعد حدوثه</span><span class="en">Damage is repaired manually after it occurs</span></li></ul></div>
+    <div class="glass rv" style="border-color:var(--blue)"><h3><span class="ar">الطلاء ذاتي الإصلاح</span><span class="en">Self-healing coating</span></h3><ul>
+      <li><span class="ar">يتعامل مع الضرر بعد حدوثه</span><span class="en">Deals with damage after it occurs</span></li>
+      <li><span class="ar">يصلح الضرر داخل طبقة الطلاء</span><span class="en">Repairs damage inside the coating layer</span></li>
+      <li><span class="ar">يقلل الحاجة للإصلاح اليدوي المتكرر</span><span class="en">Reduces repeated manual repair</span></li></ul></div>
+  </div>
+  <div class="note rv"><span class="ar">التحول في النهج: من منع الضرر إلى إدارته.</span><span class="en">A shift in approach: from preventing damage to managing it.</span></div>
+  <div class="grid">
+    <div class="glass rv"><h3><span class="ar">مبدأ العمل العام</span><span class="en">General working principle</span></h3>
+      <span class="pill">1 · <span class="ar">التحفيز</span><span class="en">Triggering</span></span>
+      <span class="pill">2 · <span class="ar">النقل</span><span class="en">Transport</span></span>
+      <span class="pill">3 · <span class="ar">الإصلاح</span><span class="en">Repair</span></span>
+      <p style="margin-top:10px"><span class="ar">الضرر نفسه يبدأ الاستجابة، ثم تنتقل مكونات الإصلاح لمكان التلف، ثم إعادة الترابط الكيميائي تستعيد السلامة.</span><span class="en">The damage itself starts the response, healing components move to the damaged area, and chemical re-bonding restores integrity.</span></p></div>
+    <div class="glass rv"><h3>Extrinsic</h3><p><span class="ar">عامل الإصلاح مخزّن في كبسولات تنكسر وتطلقه. غالبًا مرة واحدة. المحفّز: ضرر ميكانيكي.</span><span class="en">The healing agent is stored in capsules that break and release it. Usually one-time. Trigger: mechanical damage.</span></p>
+      <h3>Intrinsic</h3><p><span class="ar">روابط عكسية في البوليمر. قابلة للتكرار نظريًا. المحفّز غالبًا حرارة أو ضوء أو محفّز.</span><span class="en">Reversible bonds in the polymer. Repeatable in theory. Trigger usually heat, light or a catalyst.</span></p></div>
+  </div>
+</section>
+
+<section id="inspect">
+  <div class="rv"><div class="kicker">04 · INSPECT</div>
+  <h2><span class="ar">الفحص عن بُعد بالدرون</span><span class="en">Remote Inspection with Drones</span></h2>
+  <p><span class="ar">الدرون (UAV) طائرة بدون طيار على متنها. في الفحص تُطار أمام الهيكل بينما يشاهد المعاين البيانات مباشرة من خارج الحيّز. بدون طيار لا يعني ذاتي القيادة.</span><span class="en">A drone (UAV) is an unmanned aerial vehicle. During inspection it is flown in front of the structure while the surveyor views the data live from outside the space. Unmanned does not mean autonomous.</span></p>
+  <div class="flow"><span class="pill"><span class="ar">يوفّر الوقت</span><span class="en">Saves time</span></span><span class="pill"><span class="ar">يقلل تعرض البشر</span><span class="en">Reduces human exposure</span></span><span class="pill"><span class="ar">يصل لأماكن صعبة</span><span class="en">Reaches hard-to-access areas</span></span></div></div>
+  <div class="grid">
+    <div class="glass rv"><h3><span class="ar">فحص تقليدي</span><span class="en">Conventional inspection</span></h3><p><span class="ar">دخول بشري متكرر · فحوص طويلة تحد من عددها · بيانات محدودة قد تعني عملًا إضافيًا.</span><span class="en">Frequent human entry · long inspections limit their number · limited data can mean extra work.</span></p></div>
+    <div class="glass rv"><h3><span class="ar">فحص عن بُعد</span><span class="en">Remote inspection</span></h3><p><span class="ar">دخول بشري عند الحاجة فقط · فحوص أسرع ومراقبة أكثر تكرارًا · أفراد وعمالة أقل.</span><span class="en">Human entry only when needed · faster inspections and more frequent monitoring · fewer personnel and labour.</span></p></div>
+  </div>
+  <div class="grid">
+    <div class="glass rv"><h3><span class="ar">مكونات الدرون</span><span class="en">Drone components</span></h3><ul>
+      <li><span class="ar">قفص حماية</span><span class="en">Protective cage</span></li>
+      <li><span class="ar">دفع (Rotors)</span><span class="en">Propulsion (rotors)</span></li>
+      <li><span class="ar">أداة فحص: كاميرا وإضاءة، وLiDAR وUTM probes وthermal</span><span class="en">Inspection tool: camera and lighting; also LiDAR, UTM probes and thermal imaging</span></li></ul></div>
+    <div class="glass rv"><h3><span class="ar">المزايا</span><span class="en">Advantages</span></h3><ul>
+      <li><span class="ar">تقليل مخاطر الدخول (تقدير BV: 60–70%)</span><span class="en">Less confined-space entry risk (BV estimate: 60–70%)</span></li>
+      <li><span class="ar">أقل سقالات ووقت توقف أقل</span><span class="en">Less scaffolding and less off-hire time</span></li>
+      <li><span class="ar">سجلات رقمية</span><span class="en">Digital records</span></li></ul></div>
+    <div class="glass rv"><h3><span class="ar">القيود</span><span class="en">Limitations</span></h3><ul>
+      <li><span class="ar">تحمّل محدود وتكلفة معدات</span><span class="en">Limited endurance and equipment cost</span></li>
+      <li><span class="ar">قد يلزم فحص تقليدي</span><span class="en">Conventional inspection may still be needed</span></li>
+      <li><span class="ar">قياس السُمك بالدرون قيد التطور (ABS)</span><span class="en">UAV thickness gauging still developing (ABS)</span></li></ul></div>
+  </div>
+  <div class="note rv"><b>BV timeline:</b> <span class="ar">مارس 2020 أول مسح بالدرون · 2022: 41 مشغّلًا معتمدًا · 21 مايو 2026 إعلان مركز Athens RIT · هدف نهاية 2026: 16 مركزًا و+40 مساحًا.</span><span class="en">Mar 2020 first BV drone survey · 2022: 41 approved operators · 21 May 2026 Athens RIT centre announced · End-2026 target: 16 centres and 40+ surveyors.</span></div>
+</section>
+
+<section id="predict">
+  <div class="rv"><div class="kicker">05 · PREDICT</div><h2><span class="ar">لوحة الصيانة التنبؤية</span><span class="en">Predictive Maintenance Dashboard</span></h2>
+  <p class="tag-ill"><span class="ar">تصوّر توضيحي ببيانات عيّنة، وليس نتائج سفينة حقيقية.</span><span class="en">Illustrative concept with sample data, not real vessel results.</span></p></div>
+  <div class="glass rv" style="margin-top:18px"><div class="grid" style="margin-top:0">
+    <div class="stat"><p><span class="ar">الحالة</span><span class="en">Condition</span></p><h3>Good</h3></div>
+    <div class="stat"><p><span class="ar">ملاحظات مفتوحة</span><span class="en">Open findings</span></p><h3>12</h3></div>
+    <div class="stat"><p><span class="ar">السُمك</span><span class="en">Thickness</span></p><h3>Monitor</h3></div>
+    <div class="stat"><p><span class="ar">الفحص القادم</span><span class="en">Next survey</span></p><h3>Planned</h3></div>
+  </div></div>
+  <div class="grid"><div class="glass rv"><h3><span class="ar">ماذا تدعم اللوحة</span><span class="en">What the dashboard supports</span></h3><ul>
+    <li><span class="ar">الفحص والحالة: سجلات الدرون والمسح والصور في مكان واحد</span><span class="en">Inspection and condition: drone, survey and image records in one place</span></li>
+    <li><span class="ar">تحليل التآكل واتجاهات السُمك لكل منطقة</span><span class="en">Corrosion analysis and thickness trends per area</span></li>
+    <li><span class="ar">تخطيط الإصلاح: أين يلزم الانتباه</span><span class="en">Repair planning: where attention is needed</span></li>
+    <li><span class="ar">التاريخ والمقارنة بين دورات الفحص</span><span class="en">History and comparison across inspection cycles</span></li>
+    <li><span class="ar">التكلفة والوقت: تقليل الفحوص وأحواض الإصلاح غير الضرورية</span><span class="en">Cost and time: fewer unnecessary inspections and dry-dockings</span></li></ul></div></div>
+</section>
+
+<section id="repair">
+  <div class="rv"><div class="kicker">06 · REPAIR</div><h2><span class="ar">الإصلاح بنظام SPS</span><span class="en">Repair with SPS</span></h2>
+  <p><b>Sandwich Plate System:</b> <span class="ar">مركّب إنشائي لإصلاح ألواح الصلب. لوح علوي جديد من الصلب + قلب Elastomer + اللوح الأصلي يبقى. بديل لقطع واستبدال الصلب. استخدام بحري منذ 1999 وبحري خارجي منذ 2003 (بيانات المصنّع).</span><span class="en">a structural composite for repairing steel plates: a new steel top plate + elastomer core, with the original plate retained. An alternative to cropping and replacing steel. Used at sea since 1999 and offshore since 2003 (manufacturer data).</span></p></div>
+  <div class="flow rv"><span class="step">1 · <span class="ar">التجهيز</span><span class="en">Prepare</span></span><em>→</em><span class="step">2 · <span class="ar">تكوين التجويف</span><span class="en">Create cavity</span></span><em>→</em><span class="step">3 · <span class="ar">الحقن</span><span class="en">Inject</span></span><em>→</em><span class="step">4 · <span class="ar">الإنهاء</span><span class="en">Complete</span></span></div>
+  <div class="grid">
+    <div class="glass rv"><h3><span class="ar">التطبيقات</span><span class="en">Applications</span></h3><ul>
+      <li>Tank tops · Side shells</li><li>Vehicle &amp; passenger decks · Helidecks · Pipe repair</li>
+      <li><span class="ar">مثال: Korea Line، خمس سفن Capesize، أكثر من 10,000 م² في 10 أيام (بيانات المصنّع)</span><span class="en">Example: Korea Line, five Capesize bulk carriers, over 10,000 m² in 10 days (manufacturer data)</span></li></ul></div>
+    <div class="glass rv"><h3><span class="ar">المزايا*</span><span class="en">Advantages*</span></h3><ul>
+      <li><span class="ar">الصلب الحالي يبقى</span><span class="en">Existing steel is retained</span></li>
+      <li><span class="ar">حتى 90% أقل عمالة</span><span class="en">Up to 90% less labour</span></li>
+      <li><span class="ar">حتى 56% أقل صلب</span><span class="en">Up to 56% less steel</span></li>
+      <li><span class="ar">الأنابيب والكابلات في مكانها</span><span class="en">Pipes and cables stay in place</span></li></ul></div>
+    <div class="glass rv"><h3><span class="ar">القيود</span><span class="en">Limitations</span></h3><ul>
+      <li><span class="ar">يلزم معرفة مكان الفقد وحجمه</span><span class="en">Requires knowing where and how much steel is lost</span></li>
+      <li><span class="ar">الحقن يعتمد على الحرارة</span><span class="en">Injection depends on temperature</span></li>
+      <li><span class="ar">تصميم وإجراء معتمد</span><span class="en">Needs an approved design and procedure</span></li>
+      <li><span class="ar">كل الخطوات يدوية</span><span class="en">All steps are manual</span></li></ul></div>
+  </div>
+  <div class="note rv"><span class="ar">الدرون والواجهة: Survey → Define zone → Mark area → Install SPS → Final check. التركيب والحقن يدويان؛ المصنّع لا يصف تركيبًا آليًا أو بالدرون.</span><span class="en">Drone interface: Survey → Define zone → Mark area → Install SPS → Final check. Installation and injection are manual; the manufacturer does not describe automated or drone-based installation.</span><br><span class="tag-ill">* <span class="ar">بيانات المصنّع (كتيبات SPS Technology)</span><span class="en">Manufacturer-reported (SPS Technology brochures)</span></span></div>
+</section>
+
+<section id="conclusion">
+  <div class="rv"><div class="kicker">07 · <span class="ar">التكامل والجدوى</span><span class="en">Integration &amp; Feasibility</span></div>
+  <h2><span class="ar">الخلاصة والجدوى الاقتصادية</span><span class="en">Conclusion and Feasibility</span></h2></div>
+  <div class="flow rv"><span class="step">PROTECT</span><em>→</em><span class="step">INSPECT</span><em>→</em><span class="step">PREDICT</span><em>→</em><span class="step">DECIDE</span><em>→</em><span class="step">REPAIR</span></div>
+  <div class="grid">
+    <div class="glass rv"><ul>
+      <li><b>PROTECT:</b> <span class="ar">طلاءات ذاتية الإصلاح لتقليل التآكل وإطالة العمر</span><span class="en">self-healing coatings to reduce corrosion and extend service life</span></li>
+      <li><b>INSPECT:</b> <span class="ar">المدى والسُمك المتبقي والخدمات؛ بيانات الدرون</span><span class="en">extent, remaining thickness and services; drone data</span></li>
+      <li><b>PREDICT:</b> <span class="ar">كيف ستتطور المنطقة المتآكلة</span><span class="en">how the corroded area is likely to develop</span></li>
+      <li><b>REPAIR:</b> SPS: prepare, cavity, inject, complete</li></ul>
+      <p style="margin-top:12px"><span class="ar">بعد الإصلاح: إعادة الفحص تغذّي اللوحة ودورة INSPECT التالية (مقترح).</span><span class="en">After repair: re-inspection feeds the dashboard and the next INSPECT cycle (proposed).</span></p></div>
+    <div class="glass rv"><h3><span class="ar">هل النظام مجدٍ؟</span><span class="en">Is This System Feasible?</span></h3>
+      <p><span class="ar">التكلفة السنوية = طلاء ذاتي الإصلاح + درون + نظام SPS + لوحة التحكم. إذا تجاوزت وفورات الفحص والمسح هذه التكلفة، تكون القيمة موجبة والنظام مجديًا اقتصاديًا.</span><span class="en">Average annual cost = self-healing coating + drone + SPS + dashboard. If inspection and survey savings exceed it, the value is positive and the system is economically feasible.</span></p>
+      <span class="pill"><span class="ar">حل فعّال من حيث التكلفة لسفن تدوم أطول</span><span class="en">A cost-effective solution for longer-lasting ships</span></span></div>
+  </div>
+</section>
+
+<footer>
+  <p><span class="ar">مقدَّم من: محمود حزة | أحمد الشناوي · إشراف: د. هبة الكيلاني | د. محمد منصور</span><span class="en">Presented by Mahmoud Hezza | Ahmed El-Shenawy · Supervised by Dr. Heba El-Kilani | Dr. Mohamed Mansour</span></p>
+  <p style="margin-top:6px;opacity:.7">Innovative, Predictive, and Self-Healing Corrosion Management System · Seminar 2026</p>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+const root=document.documentElement;
+function setLang(l){
+  root.lang=l; root.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  try{localStorage.setItem('siteLang',l)}catch(e){}
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang('ar');
+</script>
+</body>
+</html>
