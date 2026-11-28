@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#0a4fd6;--blue-d:#06307f;--ink:#0b1d3a;--muted:#5b6b85;--line:rgba(255,255,255,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -65,9 +65,10 @@ footer p{color:rgba(255,255,255,.85)}
 .cv-top{position:relative;z-index:2;display:flex;align-items:center;gap:14px;font-family:Inter,sans-serif;font-size:clamp(.8rem,1.2vw,1rem);font-weight:600}
 .cv-top .ln{flex:1;height:1px;background:rgba(6,48,127,.45)}
 .cv-top .ar-arrow{width:0;height:0;border-left:9px solid #06307f;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.cv-title{position:relative;z-index:2;font-family:Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;line-height:.98;letter-spacing:.01em;font-size:clamp(1.6rem,4.6vw,4.6rem);text-shadow:0 2px 12px rgba(6,48,127,.12)}
+.cv-title{position:relative;z-index:2;font-family:"Archivo Black",Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;line-height:.98;letter-spacing:.01em;font-size:clamp(1.6rem,4.6vw,4.6rem);text-shadow:0 2px 12px rgba(6,48,127,.12)}
 .cv-title .top{display:block;font-size:.62em;letter-spacing:.02em}
-.cv-title .xl{display:block;font-size:1.9em;background:linear-gradient(180deg,#0a4fd6 0%,#06307f 45%,#2f7cf0 70%,#06307f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(6,48,127,.18))}
+.cv-title .xl{position:relative;display:inline-block;font-size:.82em;color:#fff;padding:.02em .5em;z-index:0}
+.cv-title .xl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1e90ff,#0b6ef0);border-radius:.16em;transform:skewX(-7deg);z-index:-1;box-shadow:0 10px 28px rgba(11,110,240,.35)}
 .cv-scene{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;margin:2vh -5% 0}
 .cv-scene svg{width:min(100%,1100px);height:auto;max-height:46vh;display:block;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
@@ -88,12 +89,12 @@ footer p{color:rgba(255,255,255,.85)}
 @media (max-width:820px){.cv-top .ln{display:none}}
 
 /* ===== COVER v2 overrides ===== */
-.cover{background:radial-gradient(90% 55% at 70% 0%,#d6e8ff 0%,transparent 70%),linear-gradient(180deg,#f7faff 0%,#eaf2fe 45%,#d9e8fd 72%,#c9dcfa 100%)}
+.cover{background:radial-gradient(90% 55% at 70% 0%,#d6e8ff 0%,transparent 70%),repeating-linear-gradient(105deg,transparent 0 120px,rgba(255,255,255,.32) 120px 175px,transparent 175px 330px),linear-gradient(180deg,#f7faff 0%,#eaf2fe 45%,#d9e8fd 72%,#c9dcfa 100%)}
 .cv-top{font-size:clamp(.85rem,1.3vw,1.05rem)}
-.cv-title{font-size:clamp(2.2rem,5.4vw,5.6rem);line-height:.92;margin-top:1vh}
-.cv-title .top{font-size:.46em;letter-spacing:.04em;color:#06307f}
-.cv-title .xl{font-size:1.75em;letter-spacing:.02em}
-.cv-title span:not(.top):not(.xl){display:block}
+.cv-title{font-size:clamp(2.2rem,5.4vw,5.6rem);line-height:.92;margin-top:1vh;color:#0a2a6b}
+.cv-title .top{font-size:1em;letter-spacing:.04em;color:#0a2a6b}
+.cv-title .xl{font-size:.82em;letter-spacing:.02em}
+.cv-title span:not(.top):not(.xl):not(.xl-row){display:block}
 .cv-scene{margin:0 -4%;align-items:flex-end}
 .cv-scene svg{width:100%;max-height:52vh;filter:drop-shadow(0 20px 30px rgba(6,48,127,.22))}
 .cv-bottom b{font-size:clamp(.95rem,1.4vw,1.2rem)}
@@ -113,7 +114,11 @@ footer p{color:rgba(255,255,255,.85)}
 @media (orientation:portrait){#hero.cover{padding-top:120px}}
 
 /* ===== Fix: equal title size + centered presenter block ===== */
-.cv-title .top,.cv-title .xl,.cv-title span{display:block;font-size:1em!important;letter-spacing:.02em}
+.cv-title>.top,.cv-title>span:not(.xl-row):not(.xl){display:block;font-size:1em!important;letter-spacing:.02em}
+.cv-title span.xl-row{display:flex!important;align-items:center;justify-content:center;gap:18px}
+.cv-title .xl-row .ln{flex:1;height:4px;border-radius:2px}
+.cv-title .xl-row .ln:first-child{background:linear-gradient(90deg,transparent,#0b6ef0)}
+.cv-title .xl-row .ln:last-child{background:linear-gradient(90deg,#0b6ef0,transparent)}
 .cv-bottom{justify-content:center;align-items:flex-end;text-align:center}
 .cv-bottom>div,.cv-bottom .r{text-align:center!important}
 .cv-bottom b{display:block}
@@ -148,7 +153,7 @@ footer p{color:rgba(255,255,255,.85)}
   <div class="cv-top"><span class="ar">سيمينار</span><span class="en">Seminar</span><span class="ln"></span><span class="ar-arrow"></span></div>
   <h1 class="cv-title">
     <span class="top">Innovative Predictive and</span>
-    <span class="xl">Self-Healing</span>
+    <span class="xl-row"><span class="ln"></span><span class="xl">Self-Healing</span><span class="ln"></span></span>
     <span>Corrosion Management System</span>
   </h1>
   <div class="cv-scene"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
