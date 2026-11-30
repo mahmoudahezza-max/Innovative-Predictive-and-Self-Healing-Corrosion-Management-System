@@ -146,6 +146,7 @@ footer p{color:rgba(255,255,255,.85)}
   <div class="langs">
     <button class="toggle on" data-lang="ar">العربية</button>
     <button class="toggle" data-lang="en">English</button>
+    <button class="toggle" id="soundBtn" type="button" title="كتم الصوت">🔊</button>
   </div>
 </nav>
 
@@ -402,6 +403,69 @@ function setLang(l){
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang('ar');
+
+/* UI click sound (Web Audio, synthesized, no audio file) — same sound as the personal site */
+var soundOn = true;
+try { var _snd = localStorage.getItem('mh-sound'); if (_snd === 'off') soundOn = false; } catch (e) {}
+var audioCtx = null;
+function playClick() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var t0 = audioCtx.currentTime;
+    var gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(0.2, t0 + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+    gain.connect(audioCtx.destination);
+    var osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(740, t0);
+    osc.frequency.exponentialRampToValueAtTime(420, t0 + 0.07);
+    osc.connect(gain);
+    osc.start(t0);
+    osc.stop(t0 + 0.1);
+    var len = Math.floor(audioCtx.sampleRate * 0.03);
+    var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var noise = audioCtx.createBufferSource();
+    noise.buffer = buf;
+    var bp = audioCtx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 1;
+    var ng = audioCtx.createGain();
+    ng.gain.setValueAtTime(0.1, t0);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.03);
+    noise.connect(bp); bp.connect(ng); ng.connect(audioCtx.destination);
+    noise.start(t0); noise.stop(t0 + 0.03);
+  } catch (e) { /* audio unavailable, stay silent */ }
+}
+function closestInteractive(node) {
+  while (node && node !== document) {
+    if (node.matches && node.matches('button, a, input, select, textarea, label, [role="button"]')) return node;
+    node = node.parentNode;
+  }
+  return null;
+}
+var soundBtn = document.getElementById('soundBtn');
+function renderSoundBtn() {
+  if (!soundBtn) return;
+  soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  soundBtn.title = soundOn ? 'كتم الصوت' : 'تشغيل الصوت';
+}
+renderSoundBtn();
+if (soundBtn) soundBtn.addEventListener('click', function () {
+  soundOn = !soundOn;
+  try { localStorage.setItem('mh-sound', soundOn ? 'on' : 'off'); } catch (e) {}
+  renderSoundBtn();
+  if (soundOn) playClick();
+});
+document.addEventListener('click', function (ev) {
+  var el = closestInteractive(ev.target);
+  if (!el || el.id === 'soundBtn') return;
+  playClick();
+});
 </script>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
