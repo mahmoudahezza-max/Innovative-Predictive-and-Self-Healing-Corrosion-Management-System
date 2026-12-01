@@ -57,6 +57,12 @@ li{margin-bottom:6px}
 .rv.in{opacity:1;transform:none}
 footer{padding:40px 6%;text-align:center;color:#fff;background:linear-gradient(135deg,#06307f,#0a4fd6);font-size:.95rem}
 footer p{color:rgba(255,255,255,.85)}
+/* Floating thank-you button: appears near the end of the page, plays the closing recording */
+.thanks-btn{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:65;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 48px);padding:13px 22px;border:none;border-radius:999px;background:linear-gradient(135deg,#06307f,var(--blue));color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -10px rgba(10,35,80,.6);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.thanks-btn.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.thanks-btn.playing{background:linear-gradient(135deg,#8a6d00,#f5b63f);color:#0a2350}
+.thanks-ico{font-size:18px;line-height:1}
+@media (max-width:640px){.thanks-btn{font-size:13.5px;padding:11px 16px;max-width:calc(100vw - 120px)}}
 @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.links{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
@@ -402,6 +408,60 @@ footer p{color:rgba(255,255,255,.85)}
   <p><span class="ar">مقدَّم من: محمود حزة | أحمد الشناوي · إشراف: د. هبة الكيلاني | د. محمد منصور</span><span class="en">Presented by Mahmoud Hezza | Ahmed El-Shenawy · Supervised by Dr. Heba El-Kilani | Dr. Mohamed Mansour</span></p>
   <p style="margin-top:6px;opacity:.7">Innovative, Predictive, and Self-Healing Corrosion Management System · Seminar 2026</p>
 </footer>
+
+<!-- Floating thank-you button: appears near the end of the page, plays the closing recording in the site's current language -->
+<button id="thanksBtn" type="button" class="thanks-btn" aria-label="Thank you">
+  <span class="thanks-ico" id="thanksIco">🔊</span>
+  <span class="ar">شكراً لوجودك في موقعنا · دوس واسمع</span>
+  <span class="en">Thank you for visiting our website · Tap to listen</span>
+</button>
+<audio id="thanksAudio" preload="metadata"></audio>
+
+<script>
+/* Floating thank-you button: shows near the end of the page, plays the closing recording in the site's current language (Arabic or English) */
+(function () {
+  var btn = document.getElementById('thanksBtn');
+  var ico = document.getElementById('thanksIco');
+  var audio = document.getElementById('thanksAudio');
+  if (!btn || !audio) return;
+  var AR_SRC = 'assets/audio/closing-ar.mp3';
+  var EN_SRC = 'assets/audio/closing-en.mp3';
+  function currentLang() { return document.documentElement.lang === 'en' ? 'en' : 'ar'; }
+  function syncAudio() {
+    var src = currentLang() === 'en' ? EN_SRC : AR_SRC;
+    if (audio.getAttribute('src') !== src) { audio.src = src; audio.load(); }
+  }
+  function setPlaying(playing) {
+    btn.classList.toggle('playing', playing);
+    ico.textContent = playing ? '⏸' : '🔊';
+  }
+  function checkNearEnd() {
+    var nearEnd = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 500);
+    btn.classList.toggle('show', nearEnd);
+  }
+  btn.addEventListener('click', function () {
+    syncAudio();
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.then) p.then(function () { setPlaying(true); }).catch(function () { setPlaying(false); });
+      else setPlaying(true);
+    } else {
+      audio.pause();
+      setPlaying(false);
+    }
+  });
+  audio.addEventListener('ended', function () { setPlaying(false); });
+  audio.addEventListener('pause', function () { setPlaying(false); });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-lang]') : null;
+    if (t) { audio.pause(); setPlaying(false); syncAudio(); }
+  });
+  addEventListener('scroll', checkNearEnd, { passive: true });
+  addEventListener('resize', checkNearEnd);
+  syncAudio();
+  checkNearEnd();
+})();
+</script>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
