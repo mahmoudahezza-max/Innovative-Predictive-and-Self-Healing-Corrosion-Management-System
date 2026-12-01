@@ -53,6 +53,13 @@ li{margin-bottom:6px}
 #how-to-use{padding-top:46px;padding-bottom:24px}
 #how-to-use .glass{margin-bottom:18px}
 #how-to-use audio{width:100%;display:block}
+/* Trailer section: dark glass frames, distinct from the white .glass cards */
+#trailer{padding-top:46px;padding-bottom:10px}
+.trailer-frame{position:relative;border-radius:28px;padding:26px 26px 22px;margin-bottom:24px;overflow:hidden;background:linear-gradient(155deg,rgba(13,52,120,.82),rgba(5,20,54,.88));backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(130,185,255,.45);box-shadow:0 28px 60px -20px rgba(4,18,46,.65),inset 0 1px 0 rgba(255,255,255,.28)}
+.trailer-frame::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#f5b63f,#2e7cf6,#38bdf8)}
+.trailer-frame h2{color:#fff;font-size:1.35rem;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.trailer-tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:12px;background:linear-gradient(135deg,#f5b63f,#f58220);color:#0a2350;font-size:15px;font-weight:800}
+.trailer-frame video{width:100%;display:block;border-radius:18px;background:#04122e;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 footer{padding:40px 6%;text-align:center;color:#fff;background:linear-gradient(135deg,#06307f,#0a4fd6);font-size:.95rem}
@@ -215,6 +222,21 @@ footer p{color:rgba(255,255,255,.85)}
     <div class="r"><span class="ar">إشراف</span><span class="en">Supervised by</span><b>Dr. Heba El-Kilani | Dr. Mohamed Mansour</b></div>
   </div>
 </header>
+
+<section id="trailer">
+  <div class="trailer-frame rv">
+    <h2><span class="trailer-tag">▶</span> تريلر تشويقي قبل استخدام الموقع</h2>
+    <video controls preload="metadata" playsinline>
+      <source src="videos/trailer-ar.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="trailer-frame rv">
+    <h2><span class="trailer-tag">▶</span> Teaser Trailer Before Using the Website</h2>
+    <video controls preload="metadata" playsinline>
+      <source src="videos/trailer-en.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
 
 <section id="how-to-use" class="howto">
   <div class="glass rv">
