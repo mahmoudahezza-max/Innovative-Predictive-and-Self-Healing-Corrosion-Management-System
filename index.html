@@ -1127,10 +1127,16 @@ document.addEventListener('click', function (ev) {
     if (video) video.style.display = 'none';
     if (fallback) fallback.style.display = 'block';
   }
+  function videoMissing() {
+    if (!video) return true;
+    if (video.error) return true;
+    if (video.networkState === 3) return true; /* NETWORK_NO_SOURCE: all sources failed */
+    return false;
+  }
   function openModal() {
     if (!modal) return;
     modal.classList.add('open');
-    if (video && video.error) { showFallback(); return; }
+    if (videoMissing()) { showFallback(); return; }
     if (video) {
       video.style.display = '';
       if (fallback) fallback.style.display = 'none';
