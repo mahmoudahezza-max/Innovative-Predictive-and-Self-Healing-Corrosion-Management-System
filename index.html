@@ -427,6 +427,194 @@ footer p{color:rgba(255,255,255,.85)}
   </div>
 </section>
 
+<!-- Interactive corrosion game: be the corrosion, click the ship -->
+<style>
+#corrosion-game{padding-top:46px;padding-bottom:70px}
+.sea-scene{position:relative;border-radius:26px;overflow:hidden;cursor:pointer;box-shadow:0 24px 50px -20px rgba(6,48,127,.45);border:1px solid rgba(130,185,255,.5);user-select:none;-webkit-user-select:none;touch-action:manipulation;outline:none}
+.sea-scene:focus-visible{box-shadow:0 0 0 4px rgba(245,182,63,.75)}
+.sea-scene svg{display:block;width:100%;height:auto}
+.sea-scene.hit{animation:shiphit .18s ease}
+@keyframes shiphit{50%{transform:scale(.985)}}
+.bob{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.drift{animation:driftx 8s ease-in-out infinite alternate}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(-1deg)}}
+@keyframes driftx{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+.waveA{animation:waveMove 9s linear infinite}
+.waveB{animation:waveMove 13s linear infinite reverse}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-900px)}}
+.cloud{animation:cloudMove 26s linear infinite}
+@keyframes cloudMove{from{transform:translateX(-500px)}to{transform:translateX(1000px)}}
+.smoke{animation:smokeUp 3s ease-out infinite;opacity:0}
+@keyframes smokeUp{0%{opacity:.55;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-46px) scale(1.5)}}
+.rust{transition:opacity .45s ease}
+#holeG{transition:opacity .5s ease}
+.drip{animation:drip 1.1s ease-in infinite;opacity:0}
+@keyframes drip{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(30px)}}
+#warnTri{opacity:0;transition:opacity .4s ease;transform-box:fill-box;transform-origin:center}
+#warnTri.show{opacity:1;animation:triPulse 1s ease-in-out infinite}
+@keyframes triPulse{50%{transform:scale(1.09)}}
+.corr-hint{text-align:center;font-weight:800;font-size:1.2rem;color:var(--blue);margin:18px 0 4px}
+.corr-prog{display:flex;align-items:center;gap:12px;max-width:520px;margin:12px auto 0}
+.corr-label{font-weight:700;white-space:nowrap}
+.corr-bar{flex:1;height:12px;border-radius:999px;background:rgba(10,79,214,.15);overflow:hidden}
+.corr-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f5b63f,#d92020);transition:width .35s ease}
+.corr-prog b{font-family:Inter,sans-serif;color:var(--blue)}
+.corr-warn{display:none;text-align:center;color:#b3261e;font-weight:800;margin-top:12px}
+.corr-warn.show{display:block}
+.corr-reset{border:1px solid rgba(10,79,214,.4);background:#fff;color:var(--blue);border-radius:999px;padding:8px 20px;cursor:pointer;font:inherit;font-weight:700;transition:.25s}
+.corr-reset:hover{background:var(--blue);color:#fff}
+/* Floating corrosion-video button: appears only after the ship is holed, floats above the thank-you button */
+.corr-cta{position:fixed;left:50%;bottom:96px;transform:translate(-50%,24px);z-index:66;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:12px 22px;border:none;border-radius:999px;background:linear-gradient(135deg,#f5b63f,#f58220);color:#0a2350;font-family:inherit;cursor:pointer;box-shadow:0 14px 30px -10px rgba(138,109,0,.6);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;text-align:start}
+.corr-cta.show{opacity:1;pointer-events:auto;transform:translate(-50%,0);animation:ctaPulse 1.6s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,182,63,.55)}50%{box-shadow:0 0 0 12px rgba(245,182,63,0)}}
+.corr-cta-ico{display:grid;place-items:center;width:36px;height:36px;flex:0 0 auto;border-radius:50%;background:#0a2350;color:#f5b63f;font-size:15px}
+.corr-cta-txt b{display:block;font-size:15.5px;line-height:1.3}
+.corr-cta-txt small{display:block;font-size:12.5px;font-weight:700;opacity:.85;line-height:1.4}
+/* Corrosion video modal */
+.corr-modal{position:fixed;inset:0;z-index:90;background:rgba(4,18,46,.88);display:none;align-items:center;justify-content:center;padding:20px}
+.corr-modal.open{display:flex}
+.corr-modal-card{width:min(760px,100%);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+.corr-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:linear-gradient(135deg,#06307f,var(--blue));color:#fff;font-size:1.05rem}
+.corr-modal-x{background:transparent;border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:2px 8px}
+.corr-modal video{width:100%;display:block;background:#000}
+.corr-modal-fallback{padding:30px 22px;text-align:center;color:var(--muted);display:none}
+@media (max-width:640px){.corr-cta{bottom:88px;font-size:13px;padding:10px 16px}.corr-cta-txt b{font-size:14px}.corr-cta-txt small{font-size:11.5px}}
+</style>
+<section id="corrosion-game">
+  <div class="rv">
+    <div class="kicker"><span class="ar">جرّب بنفسك</span><span class="en">Try it yourself</span></div>
+    <h2><span class="ar">كُن أنت التآكل</span><span class="en">Be the Corrosion</span></h2>
+    <p><span class="ar">اتعامل كأنك الكوروجن، كل دوسة على السفينة بتزوّد التآكل، وشوف بنفسك إيه اللي بيحصل للسفينة لما التآكل يوصل لآخره.</span><span class="en">Pretend you are the corrosion. Every click on the ship adds more corrosion, and you will see for yourself what happens to the ship when corrosion reaches its end.</span></p>
+  </div>
+  <div class="sea-scene rv" id="corrScene" role="button" tabindex="0" aria-label="سفينة متحركة في المية، دوس عليها عشان تعمل تآكل">
+    <svg id="corrSvg" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#eef7ff"/>
+        </linearGradient>
+        <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3d8bfd"/><stop offset="1" stop-color="#06307f"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="900" height="340" fill="url(#skyGrad)"/>
+      <circle cx="110" cy="64" r="46" fill="#ffd76a" opacity=".25"/>
+      <circle cx="110" cy="64" r="30" fill="#ffd76a"/>
+      <g class="cloud" fill="#ffffff" opacity=".85">
+        <ellipse cx="300" cy="82" rx="52" ry="17"/>
+        <ellipse cx="340" cy="70" rx="40" ry="15"/>
+        <ellipse cx="262" cy="70" rx="34" ry="13"/>
+      </g>
+      <g class="cloud" style="animation-delay:-13s" fill="#ffffff" opacity=".7">
+        <ellipse cx="620" cy="120" rx="46" ry="15"/>
+        <ellipse cx="656" cy="110" rx="34" ry="13"/>
+        <ellipse cx="588" cy="110" rx="30" ry="12"/>
+      </g>
+      <path class="waveA" d="M0,330 q45,-12 90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 L1800,430 L0,430 Z" fill="#7fb0ff" opacity=".45"/>
+      <g class="drift"><g class="bob">
+        <rect x="622" y="192" width="62" height="76" rx="6" fill="#0B1F3A"/>
+        <rect x="622" y="192" width="62" height="14" fill="#F5B63F"/>
+        <circle class="smoke" cx="640" cy="182" r="9" fill="#ffffff" opacity=".5"/>
+        <circle class="smoke" style="animation-delay:1s" cx="656" cy="176" r="11" fill="#ffffff" opacity=".5"/>
+        <circle class="smoke" style="animation-delay:2s" cx="672" cy="182" r="8" fill="#ffffff" opacity=".5"/>
+        <rect x="520" y="230" width="200" height="70" fill="#ffffff" stroke="#cfdef0" stroke-width="2"/>
+        <rect x="536" y="246" width="28" height="18" rx="3" fill="#2e7cf6"/>
+        <rect x="572" y="246" width="28" height="18" rx="3" fill="#2e7cf6"/>
+        <rect x="608" y="246" width="28" height="18" rx="3" fill="#2e7cf6"/>
+        <rect x="644" y="246" width="28" height="18" rx="3" fill="#2e7cf6"/>
+        <rect x="680" y="246" width="28" height="18" rx="3" fill="#2e7cf6"/>
+        <line x1="762" y1="210" x2="762" y2="300" stroke="#0B1F3A" stroke-width="5"/>
+        <path d="M762,210 L796,218 L762,228 Z" fill="#d92020"/>
+        <g stroke="rgba(0,0,0,.15)" stroke-width="1">
+          <rect x="200" y="252" width="58" height="48" fill="#e2574c"/>
+          <rect x="262" y="252" width="58" height="48" fill="#F5B63F"/>
+          <rect x="324" y="252" width="58" height="48" fill="#2e7cf6"/>
+          <rect x="386" y="252" width="58" height="48" fill="#38bdf8"/>
+          <rect x="231" y="204" width="58" height="48" fill="#7fb0ff"/>
+          <rect x="293" y="204" width="58" height="48" fill="#e2574c"/>
+        </g>
+        <rect x="140" y="292" width="660" height="8" fill="#123a6b"/>
+        <path d="M140,300 L800,300 L776,338 Q772,344 762,344 L178,344 Q168,344 164,338 Z" fill="#0B1F3A"/>
+        <path d="M140,300 L800,300 L796,314 L144,314 Z" fill="#b3261e"/>
+        <g fill="#ffd76a" stroke="#0B1F3A" stroke-width="2">
+          <circle cx="230" cy="326" r="7"/><circle cx="330" cy="326" r="7"/><circle cx="430" cy="326" r="7"/><circle cx="530" cy="326" r="7"/><circle cx="630" cy="326" r="7"/>
+        </g>
+        <g id="rust1" class="rust" opacity="0">
+          <ellipse cx="300" cy="320" rx="26" ry="9" fill="#8a4b1f" opacity=".85" transform="rotate(-8 300 320)"/>
+          <ellipse cx="470" cy="328" rx="30" ry="10" fill="#a85b23" opacity=".85" transform="rotate(6 470 328)"/>
+          <ellipse cx="650" cy="318" rx="22" ry="8" fill="#7a3f16" opacity=".85" transform="rotate(-5 650 318)"/>
+          <circle cx="315" cy="312" r="6" fill="#a85b23" opacity=".8"/>
+          <circle cx="455" cy="318" r="5" fill="#8a4b1f" opacity=".8"/>
+        </g>
+        <g id="rust2" class="rust" opacity="0">
+          <ellipse cx="240" cy="330" rx="22" ry="8" fill="#a85b23" opacity=".85"/>
+          <ellipse cx="390" cy="320" rx="24" ry="9" fill="#8a4b1f" opacity=".85" transform="rotate(7 390 320)"/>
+          <ellipse cx="560" cy="330" rx="26" ry="9" fill="#7a3f16" opacity=".85"/>
+          <ellipse cx="720" cy="322" rx="20" ry="8" fill="#a85b23" opacity=".85"/>
+          <rect x="276" y="300" width="8" height="26" rx="4" fill="#7a3f16" opacity=".75"/>
+          <rect x="496" y="300" width="8" height="30" rx="4" fill="#8a4b1f" opacity=".75"/>
+          <rect x="700" y="300" width="8" height="24" rx="4" fill="#7a3f16" opacity=".75"/>
+        </g>
+        <g id="rust3" class="rust" opacity="0">
+          <polyline points="350,300 360,312 352,322 366,330" fill="none" stroke="#1c0f08" stroke-width="3" stroke-linecap="round"/>
+          <polyline points="600,302 592,314 602,322 594,332" fill="none" stroke="#1c0f08" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="420,306 448,302 456,316 430,322" fill="#c9d6e8" opacity=".8"/>
+          <polygon points="672,308 696,304 702,318 678,322" fill="#c9d6e8" opacity=".8"/>
+          <ellipse cx="430" cy="330" rx="18" ry="7" fill="#8a4b1f" opacity=".85"/>
+          <ellipse cx="690" cy="330" rx="16" ry="7" fill="#a85b23" opacity=".85"/>
+        </g>
+        <g id="clickRust"></g>
+        <g id="holeG" opacity="0">
+          <polygon points="438,310 468,300 498,312 528,304 544,320 536,338 506,346 472,342 446,334 432,320" fill="#b3541e"/>
+          <polygon points="444,312 470,306 496,316 522,308 536,322 528,336 502,340 474,336 450,328 440,320" fill="#140c06"/>
+        </g>
+        <g id="warnTri">
+          <path d="M450,118 L522,212 L378,212 Z" fill="#d92020" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="444" y="142" width="12" height="40" rx="6" fill="#ffffff"/>
+          <circle cx="450" cy="196" r="7" fill="#ffffff"/>
+        </g>
+      </g></g>
+      <rect x="0" y="340" width="900" height="90" fill="url(#seaGrad)" opacity=".92"/>
+      <path class="waveB" d="M0,338 q45,-10 90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 t90,0 L1800,430 L0,430 Z" fill="#cfe6ff" opacity=".55"/>
+      <g id="leakDrops" opacity="0">
+        <circle class="drip" cx="470" cy="348" r="5" fill="#bcd9ff"/>
+        <circle class="drip" style="animation-delay:.35s" cx="500" cy="352" r="4" fill="#bcd9ff"/>
+        <circle class="drip" style="animation-delay:.7s" cx="522" cy="348" r="4" fill="#bcd9ff"/>
+      </g>
+    </svg>
+  </div>
+  <p class="corr-hint"><span class="ar">دوس عليها</span><span class="en">Click on it</span></p>
+  <div class="corr-prog rv">
+    <span class="corr-label"><span class="ar">مستوى التآكل</span><span class="en">Corrosion level</span></span>
+    <div class="corr-bar"><div class="corr-fill" id="corrFill"></div></div>
+    <b id="corrPct">0%</b>
+  </div>
+  <p class="corr-warn" id="corrWarn"><span class="ar">تحذير: السفينة اتخرمت!</span><span class="en">Warning: the ship is holed!</span></p>
+  <p style="text-align:center;margin-top:14px"><button type="button" class="corr-reset" id="corrReset"><span class="ar">العب من الأول</span><span class="en">Play again</span></button></p>
+</section>
+
+<!-- Floating corrosion-video button: appears only after the ship is holed -->
+<button id="corrCta" type="button" class="corr-cta" aria-label="Listen now">
+  <span class="corr-cta-ico">▶</span>
+  <span class="corr-cta-txt">
+    <b><span class="ar">لازم تسمع ده دلوقتي</span><span class="en">You must listen to this now</span></b>
+    <small><span class="ar">طالما وصلت للمرحلة دي من التآكل</span><span class="en">Since you've reached this stage of corrosion</span></small>
+  </span>
+</button>
+
+<!-- Corrosion video modal -->
+<div class="corr-modal" id="corrModal" role="dialog" aria-modal="true" aria-label="Corrosion video">
+  <div class="corr-modal-card">
+    <div class="corr-modal-head">
+      <b><span class="ar">اسمع ده دلوقتي</span><span class="en">Listen to this now</span></b>
+      <button type="button" class="corr-modal-x" id="corrModalX" aria-label="Close">×</button>
+    </div>
+    <video id="corrVideo" controls playsinline preload="metadata">
+      <source src="videos/corrosion-warning.mp4" type="video/mp4">
+    </video>
+    <div class="corr-modal-fallback" id="corrFallback"><span class="ar">الفيديو لسه موصلش، وهيظهر هنا أول ما يتبعت.</span><span class="en">The video hasn't arrived yet. It will appear here as soon as it is sent.</span></div>
+  </div>
+</div>
+
 <footer>
   <p><span class="ar">مقدَّم من: محمود حزة | أحمد الشناوي · إشراف: د. هبة الكيلاني | د. محمد منصور</span><span class="en">Presented by Mahmoud Hezza | Ahmed El-Shenawy · Supervised by Dr. Heba El-Kilani | Dr. Mohamed Mansour</span></p>
   <p style="margin-top:6px;opacity:.7">Innovative, Predictive, and Self-Healing Corrosion Management System · Seminar 2026</p>
@@ -833,6 +1021,159 @@ document.addEventListener('click', function (ev) {
     else { setToken(""); }
   })();
   renderStatic();
+})();
+</script>
+<script>
+/* Corrosion game: click the ship to add corrosion; at 10 clicks the hull is holed,
+   a soft alert chimes, a red warning triangle appears, and the floating video button shows. */
+(function () {
+  var TOTAL = 10, clicks = 0, holed = false;
+  var scene = document.getElementById('corrScene');
+  var svg = document.getElementById('corrSvg');
+  var fill = document.getElementById('corrFill');
+  var pct = document.getElementById('corrPct');
+  var cta = document.getElementById('corrCta');
+  var modal = document.getElementById('corrModal');
+  var video = document.getElementById('corrVideo');
+  var fallback = document.getElementById('corrFallback');
+  if (!scene || !svg) return;
+
+  function playAlert() {
+    try {
+      if (typeof window.soundOn !== 'undefined' && !window.soundOn) return;
+      if (!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var ctx = window.audioCtx;
+      if (ctx.state === 'suspended') ctx.resume();
+      var t0 = ctx.currentTime + 0.02;
+      [[880, 0], [1174.66, 0.28]].forEach(function (pair) {
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = pair[0];
+        var t = t0 + pair[1];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.12, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.35);
+      });
+    } catch (e) { /* audio unavailable, stay silent */ }
+  }
+
+  function setStage() {
+    var r1 = document.getElementById('rust1');
+    var r2 = document.getElementById('rust2');
+    var r3 = document.getElementById('rust3');
+    if (r1) r1.style.opacity = Math.min(1, clicks / 3);
+    if (r2) r2.style.opacity = clicks <= 3 ? 0 : Math.min(1, (clicks - 3) / 3);
+    if (r3) r3.style.opacity = clicks <= 6 ? 0 : Math.min(1, (clicks - 6) / 3);
+    if (fill) fill.style.width = (clicks * 10) + '%';
+    if (pct) pct.textContent = (clicks * 10) + '%';
+  }
+
+  function addClickRust(clientX, clientY) {
+    try {
+      var pt = svg.createSVGPoint();
+      pt.x = clientX; pt.y = clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', p.x.toFixed(1));
+      c.setAttribute('cy', p.y.toFixed(1));
+      c.setAttribute('r', (6 + Math.random() * 7).toFixed(1));
+      c.setAttribute('fill', ['#8a4b1f', '#a85b23', '#7a3f16'][Math.floor(Math.random() * 3)]);
+      c.setAttribute('opacity', '0.85');
+      var g = document.getElementById('clickRust');
+      if (!g) return;
+      g.appendChild(c);
+      while (g.childNodes.length > 40) g.removeChild(g.firstChild);
+    } catch (e) { /* rust dot skipped */ }
+  }
+
+  function holeShip() {
+    holed = true;
+    var hole = document.getElementById('holeG');
+    var tri = document.getElementById('warnTri');
+    var drops = document.getElementById('leakDrops');
+    var warn = document.getElementById('corrWarn');
+    if (hole) hole.style.opacity = 1;
+    if (tri) tri.classList.add('show');
+    if (drops) drops.style.opacity = 1;
+    if (warn) warn.classList.add('show');
+    if (cta) cta.classList.add('show');
+    playAlert();
+  }
+
+  function onShipHit(clientX, clientY) {
+    if (holed) return;
+    clicks = Math.min(TOTAL, clicks + 1);
+    addClickRust(clientX, clientY);
+    scene.classList.remove('hit');
+    void scene.offsetWidth;
+    scene.classList.add('hit');
+    setStage();
+    if (clicks >= TOTAL) holeShip();
+  }
+
+  scene.addEventListener('click', function (ev) { onShipHit(ev.clientX, ev.clientY); });
+  scene.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      var r = scene.getBoundingClientRect();
+      onShipHit(r.left + r.width / 2, r.top + r.height / 2);
+    }
+  });
+
+  function showFallback() {
+    if (video) video.style.display = 'none';
+    if (fallback) fallback.style.display = 'block';
+  }
+  function openModal() {
+    if (!modal) return;
+    modal.classList.add('open');
+    if (video && video.error) { showFallback(); return; }
+    if (video) {
+      video.style.display = '';
+      if (fallback) fallback.style.display = 'none';
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+  function closeModal() {
+    if (modal) modal.classList.remove('open');
+    if (video) { try { video.pause(); } catch (e) {} }
+  }
+  if (cta) cta.addEventListener('click', openModal);
+  var x = document.getElementById('corrModalX');
+  if (x) x.addEventListener('click', closeModal);
+  if (modal) modal.addEventListener('click', function (ev) { if (ev.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
+  if (video) {
+    video.addEventListener('error', showFallback);
+    var src = video.querySelector('source');
+    if (src) src.addEventListener('error', showFallback);
+  }
+
+  var resetBtn = document.getElementById('corrReset');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    clicks = 0; holed = false;
+    ['rust1', 'rust2', 'rust3'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.opacity = 0;
+    });
+    var hole = document.getElementById('holeG');
+    var tri = document.getElementById('warnTri');
+    var drops = document.getElementById('leakDrops');
+    var warn = document.getElementById('corrWarn');
+    if (hole) hole.style.opacity = 0;
+    if (tri) tri.classList.remove('show');
+    if (drops) drops.style.opacity = 0;
+    if (warn) warn.classList.remove('show');
+    if (cta) cta.classList.remove('show');
+    var g = document.getElementById('clickRust');
+    if (g) { while (g.firstChild) g.removeChild(g.firstChild); }
+    setStage();
+    closeModal();
+  });
 })();
 </script>
 </body>
