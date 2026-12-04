@@ -610,6 +610,7 @@ footer p{color:rgba(255,255,255,.85)}
     </div>
     <video id="corrVideo" controls playsinline preload="metadata">
       <source src="videos/corrosion-warning.mp4" type="video/mp4">
+      <source src="https://raw.githubusercontent.com/mahmoudahezza-max/Innovative-Predictive-and-Self-Healing-Corrosion-Management-System/main/videos/corrosion-warning.mp4" type="video/mp4">
     </video>
     <div class="corr-modal-fallback" id="corrFallback"><span class="ar">الفيديو لسه موصلش، وهيظهر هنا أول ما يتبعت.</span><span class="en">The video hasn't arrived yet. It will appear here as soon as it is sent.</span></div>
   </div>
@@ -1154,9 +1155,9 @@ document.addEventListener('click', function (ev) {
   if (modal) modal.addEventListener('click', function (ev) { if (ev.target === modal) closeModal(); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
   if (video) {
+    /* Only the video element's own error means all sources failed;
+       a single <source> failing just moves on to the next one. */
     video.addEventListener('error', showFallback);
-    var src = video.querySelector('source');
-    if (src) src.addEventListener('error', showFallback);
   }
 
   var resetBtn = document.getElementById('corrReset');
